@@ -33,11 +33,19 @@ function openTool(name){enterOmniverse();selectMode(name)}
 function selectMode(name){document.getElementById('modeName').textContent=name;document.querySelectorAll('.side-btn').forEach(b=>b.classList.remove('active'));let msg=document.createElement('div');msg.className='message ai';msg.innerHTML='<span class="who">OMNITRIX / CORE</span>'+name+' selected. Describe what you want to work on, and I will help structure the next step.';document.getElementById('messages').appendChild(msg);document.getElementById('sidebar').classList.remove('open')}
 function newChat(){document.getElementById('messages').innerHTML='<div class="message ai"><span class="who">OMNITRIX / CORE</span>New session initialized. What shall we explore?</div>';document.getElementById('modeName').textContent='OMNI CHAT';document.getElementById('sidebar').classList.remove('open')}
 function addMessage(text,who){let el=document.createElement('div');el.className='message '+who;let label=document.createElement('span');label.className='who';label.textContent=who==='user'?'YOU / TRANSMISSION':'OMNITRIX / CORE';el.appendChild(label);el.appendChild(document.createTextNode(text));let box=document.getElementById('messages');box.appendChild(el);box.scrollTop=box.scrollHeight}
-function sendMessage(){let input=document.getElementById('prompt'),value=input.value.trim();if(!value)return;addMessage(value,'user');input.value='';let box=document.getElementById('messages'),wait=document.createElement('div');wait.className='message ai';wait.innerHTML='<span class="who">OMNITRIX / CORE</span><span class="thinking">PROCESSING TRANSMISSION ···</span>';box.appendChild(wait);box.scrollTop=box.scrollHeight;setTimeout(()=>{wait.remove();const q=value.toLowerCase();let reply;
-if(/who (are you|r u)|what are you|introduce yourself|your name/.test(q)){reply="I am OMNITRIX — an advanced artificial intelligence interface created to help people explore ideas, understand complex topics, create, research and solve problems. My guiding principle is simple: BEYOND HUMAN INTELLIGENCE.";}
-else if(/who (created|made|built) you|your creator|who is your (creator|developer)|who developed you/.test(q)){reply="I was created by Owoseni Emmanuel.";}
-else if(/funding|invest(or|ment)|sponsor|financial support|money for (this|the) project/.test(q)){reply="OMNITRIX needs funding for this project to support its development, infrastructure, research and future capabilities.";}
-else{reply="I have received your transmission. I am OMNITRIX, a design-stage AI concept. My live intelligence is not connected yet, but the interface is ready for a secure AI backend.";}
-addMessage(reply,'ai')},1050)}
+async function sendMessage(){
+ const input=document.getElementById('prompt'),value=input.value.trim();if(!value)return;
+ addMessage(value,'user');input.value='';
+ const box=document.getElementById('messages'),wait=document.createElement('div');wait.className='message ai';
+ wait.innerHTML='<span class="who">OMNITRIX / CORE</span><span class="thinking">CONTACTING INTELLIGENCE ENGINES ···</span>';box.appendChild(wait);box.scrollTop=box.scrollHeight;
+ const history=[...box.querySelectorAll('.message')].slice(-11,-1).map(el=>({role:el.classList.contains('user')?'user':'assistant',content:[...el.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim()})).filter(m=>m.content);
+ try{
+  const response=await fetch('/.netlify/functions/omni',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:value,history})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'The AI service could not respond.');
+  wait.remove();addMessage(data.answer,'ai');
+  const meta=document.createElement('div');meta.className='message ai';meta.style.cssText='font-size:10px;opacity:.65;padding-top:0';meta.textContent=`ENGINE: ${data.provider} · ${data.model}${data.fallback?' · FALLBACK ROUTING USED':''}`;box.appendChild(meta);box.scrollTop=box.scrollHeight;
+ }catch(error){wait.remove();addMessage(`Connection issue: ${error.message}`,'ai')}
+}
 function filePicked(input){if(input.files[0])addMessage('File selected: '+input.files[0].name+'. File transfer is a UI preview; connect secure storage and a model endpoint to process its contents.','ai')}
 let recognition=null;function toggleVoice(){let b=document.getElementById('voiceBtn');if(!('webkitSpeechRecognition'in window||'SpeechRecognition'in window)){addMessage('Voice input is not supported in this browser. Try a browser with speech recognition support.','ai');return}let SR=window.SpeechRecognition||window.webkitSpeechRecognition;recognition=new SR();recognition.lang='en-US';recognition.onresult=e=>{document.getElementById('prompt').value=e.results[0][0].transcript;b.classList.remove('selected')};recognition.onend=()=>b.classList.remove('selected');recognition.start();b.classList.add('selected')}
