@@ -64,3 +64,24 @@ LIMITATIONS / NEXT HARDENING
 - Add audit logging, rate limits, stronger abuse controls, and server-side enforcement of suspended/plan entitlements before public launch.
 - The current dashboard is an admin control panel foundation, not a payment/subscription billing system.
 - Keep provider API keys in Netlify environment variables only. Do not commit secrets.
+
+
+OMNITRIX LIVE AI CONNECTION — STAGE 2
+=====================================
+Netlify Function: /.netlify/functions/omni
+
+Add this private Netlify environment variable (Production scope) to test Groq first:
+- GROQ_API_KEY
+
+Optional fallback providers (only add when you have their keys):
+- GEMINI_API_KEY
+- OPENROUTER_API_KEY
+
+Optional model overrides:
+- GROQ_MODEL (default: llama-3.3-70b-versatile)
+- GEMINI_MODEL (default: gemini-2.5-flash)
+- OPENROUTER_MODEL (default: openai/gpt-4o-mini)
+
+The chat endpoint tries Groq, then Gemini, then OpenRouter. If a provider is not configured or fails, it tries the next provider. The browser never receives provider keys. Provider availability, model availability, account quota and pricing depend on each provider. This first integration is text chat only; it does not yet implement Collective parallel review, image understanding, web research, code execution, or voice conversations.
+
+SECURITY: provider keys previously pasted into chat should be treated as exposed. Rotate them at their provider dashboards before public use, then add the replacement values only in Netlify environment variables. Never commit keys to GitHub or place them in public files. IMPORTANT: This initial endpoint does not yet include production-grade per-user rate limiting or subscription enforcement. Do not share the public site widely yet; provider calls may consume your API quota and could incur charges depending on provider terms.
