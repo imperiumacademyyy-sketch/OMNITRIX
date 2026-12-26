@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<title>OMNITRIX — Beyond Human Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="space"></div><canvas id="stars"></canvas><div class="noise"></div>
+<header class="topbar" id="topbar">
+  <div class="brand"><span class="brand-mark"></span> OMNITRIX</div>
+  <nav class="topnav"><a href="#capabilities">CAPABILITIES</a><a href="#manifesto">THE OMNIVERSE</a><a href="#command" onclick="enterOmniverse(event)">COMMAND CENTER</a></nav>
+  <div style="display:flex;align-items:center;gap:16px"><a href="/auth.html" style="color:#cfc2ff;text-decoration:none;font:10px var(--mono);letter-spacing:.12em">ACCOUNT ↗</a><div class="status"><i></i> SYSTEMS NOMINAL</div></div>
+</header>
+<main id="landing">
+<section class="hero">
+  <div class="orb-stage" id="orbStage"><div class="orb-fallback" id="orbFallback"></div><canvas id="orbCanvas"></canvas></div>
+  <div class="orb-label">QUANTUM CORE <b>Φ-001 / ACTIVE</b></div><div class="orb-label right">COGNITIVE FIELD <b>STABLE · ∞</b></div>
+  <div class="hero-copy">
+    <div class="eyebrow">AN INTELLIGENCE BEYOND THE KNOWN</div>
+    <h1>OMNITRIX</h1><div class="tagline">BEYOND HUMAN INTELLIGENCE.</div>
+    <p>An entirely new dimension of intelligence. Explore the impossible, create without limits, and experience the future of AI.</p>
+    <a class="cta" href="/auth.html" style="display:inline-block;text-decoration:none">CREATE ACCOUNT / LOGIN&nbsp; ↗</a>
+  </div>
+  <div class="scrollhint">SCROLL TO EXPLORE</div>
+</section>
+<section class="section" id="capabilities">
+  <div class="section-head"><div><div class="kicker">INTELLIGENCE, REIMAGINED / 01—07</div><h2>One core. Infinite frontiers.</h2></div><p>A unified intelligence architecture designed to move fluidly between language, vision, creation, logic and discovery.</p></div>
+  <div class="cap-grid">
+    <article class="cap-card" onclick="openTool('OMNI CHAT')"><div class="cap-icon"><span>✧</span></div><h3>OMNI CHAT</h3><p>Fluid, context-aware conversation for ideas that refuse to stay ordinary.</p><span class="card-index">01 / TALK</span></article>
+    <article class="cap-card" onclick="openTool('OMNI VISION')"><div class="cap-icon"><span>◉</span></div><h3>OMNI VISION</h3><p>Understand images, interpret visual information and uncover hidden patterns.</p><span class="card-index">02 / SEE</span></article>
+    <article class="cap-card" onclick="openTool('OMNI CREATE')"><div class="cap-icon"><span>✳</span></div><h3>OMNI CREATE</h3><p>Transform a spark of imagination into a considered creative direction.</p><span class="card-index">03 / MAKE</span></article>
+    <article class="cap-card" onclick="openTool('OMNI CODE')"><div class="cap-icon"><span>⌘</span></div><h3>OMNI CODE</h3><p>Explore architecture, debug logic and build with an intelligent coding partner.</p><span class="card-index">04 / BUILD</span></article>
+    <article class="cap-card" onclick="openTool('OMNI RESEARCH')"><div class="cap-icon"><span>⌕</span></div><h3>OMNI RESEARCH</h3><p>Move from scattered information to structured understanding and insight.</p><span class="card-index">05 / DISCOVER</span></article>
+    <article class="cap-card" onclick="openTool('OMNI VOICE')"><div class="cap-icon"><span>∿</span></div><h3>OMNI VOICE</h3><p>A natural voice interface, designed for hands-free interaction.</p><span class="card-index">06 / SPEAK</span></article>
+    <article class="cap-card" onclick="openTool('OMNI CORE')"><div class="cap-icon"><span>⟁</span></div><h3>OMNI CORE</h3><p>Break complex challenges into clear reasoning, steps and possibilities.</p><span class="card-index">07 / REASON</span></article>
+    <article class="cap-card" onclick="enterOmniverse()"><div class="cap-icon"><span>⟡</span></div><h3>THE OMNIVERSE</h3><p>Enter the command environment and explore the intelligence interface.</p><span class="card-index">∞ / ENTER</span></article>
+  </div>
+</section>
+<section class="manifesto" id="manifesto"><div class="kicker">A NEW HORIZON OF POSSIBILITY</div><div class="quote">“The future is not a destination.<br>It is a <span>dimension waiting to be explored.</span>”</div><div class="eyebrow">OMNITRIX / BEYOND HUMAN INTELLIGENCE</div></section>
+<footer class="footer"><span>© 7000 OMNITRIX INTELLIGENCE SYSTEMS</span><span>AN INTERFACE TO THE INFINITE</span></footer>
+</main>
+<section id="command">
+  <div class="command-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">◈ &nbsp; OMNITRIX</div>
+      <button class="side-btn active" onclick="newChat()">＋ &nbsp; New conversation</button>
+      <button class="side-btn" onclick="selectMode('OMNI RESEARCH')">⌕ &nbsp; Research mode</button>
+      <button class="side-btn" onclick="selectMode('OMNI CODE')">⌘ &nbsp; Code intelligence</button>
+      <button class="side-btn" onclick="selectMode('OMNI CREATE')">✳ &nbsp; Creative studio</button>
+      <div class="side-label">RECENT SESSIONS</div><div id="history"><div class="history">First contact</div><div class="history">Untitled exploration</div></div>
+      <div class="side-bottom"><div class="side-label">IDENTITY</div><div class="profile"><div class="avatar">O</div><div><div style="font-size:11px">Explorer</div><small>GUEST ACCESS</small></div></div></div>
+    </aside>
+    <div class="workspace">
+      <div class="worktop"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div class="mode">OMNITRIX <span>/</span> <b id="modeName">OMNI CHAT</b></div></div><button onclick="document.getElementById('landing').style.display='block';document.getElementById('command').style.display='none';window.scrollTo(0,0)">← EXIT</button></div>
+      <div class="chat-layout">
+        <div class="welcome"><div class="mini-orb"></div><div><h2>Intelligence is online.</h2><p>Connection established. What would you like to explore?<br><span style="color:#72dff5;font:9px var(--mono)">COGNITIVE CORE · READY</span></p></div></div>
+        <div class="messages" id="messages"><div class="message ai"><span class="who">OMNITRIX / CORE</span>Welcome to the Omniverse. I am ready to help you think through ideas, explore unfamiliar territory, create, learn and solve problems. Where shall we begin?</div></div>
+        <div class="prompt-wrap"><textarea id="prompt" placeholder="Transmit a thought to OMNITRIX…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea><div class="prompt-tools"><div class="toolset"><button class="tool-btn" onclick="document.getElementById('fileInput').click()">＋ FILE</button><input type="file" id="fileInput" hidden onchange="filePicked(this)"><button class="tool-btn" id="voiceBtn" onclick="toggleVoice()">◖ VOICE</button><button class="tool-btn" onclick="selectMode('OMNI RESEARCH')">⌕ RESEARCH</button></div><button class="send" onclick="sendMessage()">TRANSMIT ↗</button></div></div>
+        <div class="disclaimer">OMNITRIX DEMONSTRATION INTERFACE · CONNECT AN AI BACKEND TO ENABLE LIVE INTELLIGENCE</div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="script.js"></script>
+</body></html>
